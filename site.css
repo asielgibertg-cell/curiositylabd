@@ -1,0 +1,25 @@
+/* curiositylabd — shared site styles. Brand: night #0B1019, cyan #38D9FF, silver #94A3B8. */
+:root{--bg:#0b1019;--panel:#111a27;--ink:#eef4f8;--muted:#94a3b8;--line:#1f2c3d;--cy:#38d9ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--cy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,16,25,.92);backdrop-filter:blur(8px);z-index:5}
+.brand{font:700 22px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}.brand span{color:var(--cy)}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-size:15px}
+.top nav a{color:#cfe8f1;text-decoration:none;padding:10px 0}
+.top nav a[aria-current]{color:var(--cy);border-bottom:2px solid var(--cy)}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.doc{max-width:760px}
+.doc h1{font-size:clamp(32px,4vw,44px)}
+.doc h2{font-size:22px;margin:36px 0 8px}
+.doc p,.doc li{color:#d5e2ea}
+.doc .meta{color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
