@@ -59,6 +59,9 @@ pre{overflow-x:auto}
 .btn:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .st{font-size:14px;color:var(--muted)}
 .st.ok{color:var(--ok)}.st.err{color:var(--bad)}
+.code{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.code input{min-height:44px;width:min(320px,100%);padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,sans-serif}
+.code input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main class="main">
@@ -71,6 +74,7 @@ pre{overflow-x:auto}
     <li class="step active" id="s1"><span class="n">1</span>
       <h2>Log in with TikTok</h2>
       <p>Our server asks Composio for a secure OAuth 2.0 authorization link (PKCE) for the curiositylabd TikTok app.</p>
+      <div class="row"><label class="code">Team access code<input id="code" type="password" autocomplete="current-password" spellcheck="false"></label></div>
       <div class="row"><button class="btn" id="b1" type="button">Log in with TikTok</button><span class="st" id="t1"></span></div>
     </li>
     <li class="step" id="s2"><span class="n">2</span>
@@ -129,13 +133,15 @@ const API_BASE='https://curiositylabd-console-api.asiel-gibert-g.workers.dev';
 const $=id=>document.getElementById(id);
 let conn=null,pollTimer=null,pollEnds=0;
 const store={get(){try{return sessionStorage.getItem('cld_conn')}catch(_){return null}},set(v){try{sessionStorage.setItem('cld_conn',v)}catch(_){}}};
+const codeStore={get(){try{return sessionStorage.getItem('cld_code')||''}catch(_){return ''}},set(v){try{sessionStorage.setItem('cld_code',v)}catch(_){}}};
 function log(msg){const li=document.createElement('li');const t=document.createElement('time');t.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});const s=document.createElement('span');s.textContent=msg;li.append(t,s);$('log').prepend(li)}
 function st(id,msg,cls){const e=$(id);e.textContent=msg;e.className='st'+(cls?' '+cls:'')}
 function stage(n){for(let i=1;i<=4;i++){const s=$('s'+i);s.classList.toggle('done',i<n);s.classList.toggle('active',i===n)}}
-async function api(path,opt){const r=await fetch(API_BASE+path,{...opt,headers:{'Content-Type':'application/json'}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.message||('HTTP '+r.status)),{code:d.error||'http_'+r.status});return d}
-function errText(e){return 'Request failed ('+(e.code||'network')+')'+(e.message?': '+String(e.message).slice(0,140):'')}
+async function api(path,opt){const r=await fetch(API_BASE+path,{...opt,headers:{'Content-Type':'application/json','Authorization':'Bearer '+codeStore.get()}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.message||('HTTP '+r.status)),{code:d.error||'http_'+r.status});return d}
+function errText(e){if(e.code==='unauthorized')return 'Access code missing or incorrect.';return 'Request failed ('+(e.code||'network')+')'+(e.message?': '+String(e.message).slice(0,140):'')}
 
 $('b1').addEventListener('click',async()=>{
+  const c=$('code').value.trim();if(!c){st('t1','Enter the team access code first.','err');$('code').focus();return}codeStore.set(c);
   $('b1').disabled=true;st('t1','Requesting authorization link…');log('Requested a TikTok authorization link');
   try{const d=await api('/api/connect',{method:'POST',body:'{}'});
     if(!String(d.authorize_url).startsWith('https://'))throw {code:'no_link'};
@@ -180,7 +186,7 @@ function show(d){
 
 (()=>{
   if(API_BASE.includes('YOUR-SUBDOMAIN')){$('mode').textContent='Setup pending: the secure backend is not connected yet, so live requests are disabled.';$('mode').classList.add('warn');$('b1').disabled=true;return}
-  $('mode').textContent='Live mode: every request goes to Composio and TikTok in real time.';
+  $('mode').textContent='Live mode: every request goes to Composio and TikTok in real time. Access is limited to the curiositylabd team (TikTok Sandbox).';
   log('Console ready');
   if(new URLSearchParams(location.search).get('step')==='connected'&&store.get()){
     conn=store.get();stage(3);$('b3').disabled=false;st('t1','Authorization link used.','ok');log('Returned from TikTok authorization');
