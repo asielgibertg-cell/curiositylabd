@@ -125,8 +125,7 @@ pre.json{background:var(--bg);border:1px solid var(--line);border-radius:12px;pa
 
 <script>
 {
-// Set this to your deployed Worker URL (no trailing slash).
-const API_BASE='https://curiositylabd-console-api.YOUR-SUBDOMAIN.workers.dev';
+const API_BASE='https://curiositylabd-console-api.asiel-gibert-g.workers.dev';
 const $=id=>document.getElementById(id);
 let conn=null,pollTimer=null,pollEnds=0;
 const store={get(){try{return sessionStorage.getItem('cld_conn')}catch(_){return null}},set(v){try{sessionStorage.setItem('cld_conn',v)}catch(_){}}};
