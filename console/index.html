@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Console · curiositylabd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0b1019);--panel:light-dark(#fff,#111a27);--ink:light-dark(#0b1019,#eef4f8);--muted:light-dark(#4b5b6e,#94a3b8);--line:light-dark(#d6e0e8,#1f2c3d);--cy:light-dark(#0a86a8,#38d9ff);--ok:light-dark(#0f8a55,#3ddc97);--bad:light-dark(#b42318,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;text-wrap:balance}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(4vw,16px);background:#0b1019;color:#eef4f8;border-bottom:1px solid #1f2c3d}
+.logo{font:700 22px "Space Grotesk",sans-serif;letter-spacing:-.01em}.logo span{color:#38d9ff}
+.tag{color:#94a3b8;font-size:14px}
+.badges{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.badge{border:1px solid #2a3a50;border-radius:99px;padding:4px 12px;font-size:13px;color:#cfe8f1;white-space:nowrap}
+.badge b{color:#38d9ff;font-weight:600}
+.nav{display:flex;gap:14px;font-size:14px}.nav a{color:#cfe8f1;text-decoration:none;padding:10px 2px}.nav a[aria-current]{color:#38d9ff;border-bottom:2px solid #38d9ff}
+</style>
+<header class="bar">
+  <div class="logo">curiositylab<span>d</span></div>
+  <div class="tag">Discover the unexpected · Creator Console</div>
+  <nav class="nav"><a href="../">Home</a><a href="./" aria-current="page">Console</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  <div class="badges">
+    <span class="badge">Environment: <b>TikTok Sandbox</b></span>
+    <span class="badge">Scope: <b>user.info.basic</b></span>
+    <span class="badge">Integration: <b>Composio</b></span>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,32px);padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1280px;margin:0 auto}
+.intro h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08}
+.intro p{color:var(--muted);margin:10px 0 0;max-width:60ch}
+.notice{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.notice.warn{border-color:var(--bad);color:var(--bad)}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 70px;position:relative;transition:border-color .3s}
+.step .n{position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font:700 15px "Space Grotesk",sans-serif;color:var(--muted)}
+.step.active{border-color:var(--cy)}.step.active .n{border-color:var(--cy);color:var(--cy)}
+.step.done .n{border-color:var(--ok);background:var(--ok);color:#06140d}
+.step h2{font-size:19px}
+.step p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--cy);background:var(--cy);color:#04121a;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--cy)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.st{font-size:14px;color:var(--muted)}
+.st.ok{color:var(--ok)}.st.err{color:var(--bad)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="main">
+<section class="intro">
+  <h1>Connect TikTok and read the authorized profile, live</h1>
+  <p>This console authorizes a TikTok account through TikTok Login Kit (Sandbox) using Composio, then calls the TikTok User Info API with the <code>user.info.basic</code> scope. Every result below comes from a real request.</p>
+  <div class="notice" id="mode">Checking live connection to Composio…</div>
+
+  <ol class="steps">
+    <li class="step active" id="s1"><span class="n">1</span>
+      <h2>Log in with TikTok</h2>
+      <p>Our server asks Composio for a secure OAuth 2.0 authorization link (PKCE) for the curiositylabd TikTok app.</p>
+      <div class="row"><button class="btn" id="b1" type="button">Log in with TikTok</button><span class="st" id="t1"></span></div>
+    </li>
+    <li class="step" id="s2"><span class="n">2</span>
+      <h2>Authorize on TikTok</h2>
+      <p>TikTok asks the account owner to allow access to profile info (avatar and display name). Choose Continue; you return here automatically.</p>
+      <div class="row"><a class="btn" id="b2" aria-disabled="true">Continue to TikTok</a><span class="st" id="t2"></span></div>
+    </li>
+    <li class="step" id="s3"><span class="n">3</span>
+      <h2>Confirm the Composio connection</h2>
+      <p>The console checks Composio until the new TikTok connection is active.</p>
+      <div class="row"><button class="btn ghost" id="b3" type="button" disabled>Check connection</button><span class="st" id="t3"></span></div>
+    </li>
+    <li class="step" id="s4"><span class="n">4</span>
+      <h2>Query the TikTok API</h2>
+      <p>Reads <code>display_name</code>, <code>avatar_url</code>, <code>open_id</code> and <code>union_id</code> from the User Info endpoint.</p>
+      <div class="row"><button class="btn" id="b4" type="button" disabled>Fetch basic profile</button><span class="st" id="t4"></span></div>
+    </li>
+  </ol>
+</section>
+
+<style>
+.side{display:grid;gap:16px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,26px)}
+.card h2{font-size:20px}
+.empty{color:var(--muted);font-size:15px;margin:8px 0 0}
+.who{display:flex;gap:16px;align-items:center;margin-top:14px}
+.mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#38d9ff,#0b1019);color:#fff;font:700 26px "Space Grotesk",sans-serif}
+.name{font:700 clamp(24px,3vw,32px)/1.1 "Space Grotesk",sans-serif}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;white-space:nowrap;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.hid{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;white-space:nowrap;background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted)}
+pre.json{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0 0;font-size:13px;line-height:1.5}
+.log{list-style:none;padding:0;margin:10px 0 0;font-size:14px;max-height:260px;overflow:auto}
+.log li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.priv{font-size:13px;color:var(--muted);margin:0}
+</style>
+<aside class="side">
+  <div class="card">
+    <h2>Authorized TikTok profile</h2>
+    <div id="res"><p class="empty">No profile yet. Complete steps 1 to 4 to load it from TikTok.</p></div>
+  </div>
+  <div class="card">
+    <h2>Activity</h2>
+    <ul class="log" id="log"></ul>
+  </div>
+  <p class="priv">Privacy: the Composio API key, TikTok client secret and access tokens stay on our server and at Composio. TikTok account identifiers are never sent to this page. See our <a href="../privacy.html" style="color:inherit">Privacy Policy</a>.</p>
+</aside>
+</main>
+
+<script>
+{
+// Set this to your deployed Worker URL (no trailing slash).
+const API_BASE='https://curiositylabd-console-api.YOUR-SUBDOMAIN.workers.dev';
+const $=id=>document.getElementById(id);
+let conn=null,pollTimer=null,pollEnds=0;
+const store={get(){try{return sessionStorage.getItem('cld_conn')}catch(_){return null}},set(v){try{sessionStorage.setItem('cld_conn',v)}catch(_){}}};
+function log(msg){const li=document.createElement('li');const t=document.createElement('time');t.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});const s=document.createElement('span');s.textContent=msg;li.append(t,s);$('log').prepend(li)}
+function st(id,msg,cls){const e=$(id);e.textContent=msg;e.className='st'+(cls?' '+cls:'')}
+function stage(n){for(let i=1;i<=4;i++){const s=$('s'+i);s.classList.toggle('done',i<n);s.classList.toggle('active',i===n)}}
+async function api(path,opt){const r=await fetch(API_BASE+path,{...opt,headers:{'Content-Type':'application/json'}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.message||('HTTP '+r.status)),{code:d.error||'http_'+r.status});return d}
+function errText(e){return 'Request failed ('+(e.code||'network')+')'+(e.message?': '+String(e.message).slice(0,140):'')}
+
+$('b1').addEventListener('click',async()=>{
+  $('b1').disabled=true;st('t1','Requesting authorization link…');log('Requested a TikTok authorization link');
+  try{const d=await api('/api/connect',{method:'POST',body:'{}'});
+    if(!String(d.authorize_url).startsWith('https://'))throw {code:'no_link'};
+    conn=d.connection;store.set(conn);$('b2').href=d.authorize_url;$('b2').setAttribute('aria-disabled','false');
+    st('t1','Authorization link ready (valid for 10 minutes).','ok');stage(2);log('Secure authorization link received from Composio');
+  }catch(e){st('t1',errText(e),'err');$('b1').disabled=false;log('Authorization link failed')}
+});
+$('b2').addEventListener('click',()=>{if($('b2').getAttribute('aria-disabled')!=='true')log('Redirecting to TikTok Login Kit…')});
+
+async function check(auto){
+  if(!conn)return;
+  if(auto&&Date.now()>pollEnds){clearInterval(pollTimer);st('t3','Still waiting. Click Check connection.');return}
+  if(!auto)st('t3','Checking Composio…');
+  try{const d=await api('/api/status?id='+encodeURIComponent(conn));
+    if(d.status==='ACTIVE'){clearInterval(pollTimer);st('t3','Connected · the TikTok account is active in Composio.','ok');st('t2','Authorized on TikTok.','ok');$('b4').disabled=false;stage(4);log('Composio connection is active')}
+    else if(!auto)st('t3','Not active yet ('+d.status+').');
+  }catch(e){if(!auto)st('t3',errText(e),'err')}
+}
+$('b3').addEventListener('click',()=>check(false));
+
+$('b4').addEventListener('click',async()=>{
+  $('b4').disabled=true;st('t4','Calling TikTok User Info API…');log('GET TikTok User Info (display_name, avatar_url, open_id, union_id)');
+  try{const d=await api('/api/profile',{method:'POST',body:JSON.stringify({id:conn})});
+    show(d);stage(5);st('t4','Response received in '+d.latency_ms+' ms · code "'+d.response_code+'"',d.response_code==='ok'?'ok':'err');log('TikTok responded "'+d.response_code+'" in '+d.latency_ms+' ms');
+  }catch(e){st('t4',errText(e),'err');log('API call failed')}
+  $('b4').disabled=false;
+});
+
+function show(d){
+  const box=$('res');box.textContent='';const name=String(d.display_name||'');
+  const who=document.createElement('div');who.className='who';const m=document.createElement('div');m.className='mono';m.textContent=(name[0]||'?').toUpperCase();
+  const w=document.createElement('div');const n=document.createElement('div');n.className='name';n.textContent=name||'(no display name)';
+  const s=document.createElement('div');s.className='st';s.textContent='Authorized via TikTok Login Kit · '+new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
+  w.append(n,s);who.append(m,w);
+  const rows=[['display_name',name,null],['avatar_url',d.avatar_url.returned?'Returned':'Not returned','signed TikTok CDN link, hidden'],['open_id',d.open_id.returned?'Returned':'Not returned','kept on server · '+d.open_id.length+' characters'],['union_id',d.union_id.returned?'Returned':'Not returned','kept on server · '+d.union_id.length+' characters'],['response code',d.response_code,d.latency_ms+' ms']];
+  const tb=document.createElement('table');tb.innerHTML='<thead><tr><th>Field</th><th>Result</th></tr></thead>';const b=document.createElement('tbody');
+  for(const [k,v,note] of rows){const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=k;const c=document.createElement('td');
+    if(k==='display_name'){c.textContent=v}else{const p=document.createElement('span');p.className='pill';p.textContent=v;c.append(p);if(note){const h=document.createElement('span');h.className='hid';h.style.marginLeft='6px';h.textContent=note;c.append(h)}}
+    tr.append(a,c);b.append(tr)}
+  tb.append(b);box.append(who,tb);
+}
+
+(()=>{
+  if(API_BASE.includes('YOUR-SUBDOMAIN')){$('mode').textContent='Setup pending: the secure backend is not connected yet, so live requests are disabled.';$('mode').classList.add('warn');$('b1').disabled=true;return}
+  $('mode').textContent='Live mode: every request goes to Composio and TikTok in real time.';
+  log('Console ready');
+  if(new URLSearchParams(location.search).get('step')==='connected'&&store.get()){
+    conn=store.get();stage(3);$('b3').disabled=false;st('t1','Authorization link used.','ok');log('Returned from TikTok authorization');
+    pollEnds=Date.now()+120000;check(false);pollTimer=setInterval(()=>check(true),4000);
+    history.replaceState(null,'',location.pathname);
+  }
+})();
+}
+</script>
+</body>
+</html>
