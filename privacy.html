@@ -1,33 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy - curiositylabd</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · curiositylabd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="./">curiositylab<span>d</span></a>
+  <nav><a href="./">Home</a><a href="console/">Creator Console</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
+</header>
+<main class="wrap doc">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective date: December 4, 2026 · Last updated: December 4, 2026</p>
 
-<h1>Privacy Policy</h1>
-<p>Effective date: December 4, 2026</p>
+  <p>This policy explains what information curiositylabd ("we") receives when you use the curiositylabd website and the Creator Console, how we use it, and the choices you have.</p>
 
-<h2>About curiositylabd</h2>
-<p>curiositylabd is an independent educational and digital content project committed to responsible data handling.</p>
+  <h2>Who we are</h2>
+  <p>curiositylabd is an independent educational content project that publishes short videos about real inventions on TikTok. The website is hosted at asielgibertg-cell.github.io/curiositylabd.</p>
 
-<h2>Data Collection and Use</h2>
-<p>The planned TikTok integration is intended to access authorized account information for account identification and content management.</p>
+  <h2>Information we receive from TikTok</h2>
+  <p>When you choose "Log in with TikTok" in the Creator Console and approve the request on TikTok's authorization screen, TikTok shares the following information under the <code>user.info.basic</code> scope:</p>
+  <table>
+    <thead><tr><th>Data</th><th>Why we use it</th></tr></thead>
+    <tbody>
+      <tr><td>Display name</td><td>Shown in the Creator Console to confirm which TikTok account is connected.</td></tr>
+      <tr><td>Avatar (profile image link)</td><td>Received to identify the connected account; not stored by us.</td></tr>
+      <tr><td>open_id and union_id (account identifiers)</td><td>Used only on our server to complete the request; never shown in the browser and never stored by us.</td></tr>
+    </tbody>
+  </table>
+  <p>We do not receive your TikTok password. We do not access your videos, messages, followers or analytics, and we do not post anything to your account.</p>
 
-<h2>Third-Party Services</h2>
-<p>The planned integration involves TikTok, Claude AI, and Composio. These services are subject to their respective privacy policies.</p>
+  <h2>How the connection works</h2>
+  <p>Authorization uses TikTok Login Kit (OAuth 2.0). The access token issued by TikTok is held by our integration provider, Composio, and is never sent to your browser. Our server uses a secret key, kept on the server, to ask Composio to call the TikTok API on your behalf.</p>
 
-<h2>Account Authorization</h2>
-<p>Access to TikTok account information requires authorization from the account owner. Permissions may be revoked through the relevant platform settings.</p>
+  <h2>Storage and retention</h2>
+  <ul>
+    <li>Our website and server do not keep a database of TikTok user information. Profile details are shown in your browser for the current session only.</li>
+    <li>Composio keeps the connection (including the access token) until access is revoked or the connection is deleted.</li>
+    <li>Test connections created for demonstrations are deleted after the demonstration.</li>
+  </ul>
 
-<h2>Privacy Requests</h2>
-<p>For privacy-related questions or data deletion requests, contact us through our official TikTok profile:</p>
+  <h2>Sharing</h2>
+  <p>We do not sell or rent personal information. Information is processed only by the service providers needed to run the integration:</p>
+  <ul>
+    <li><a href="https://www.tiktok.com/legal/privacy-policy">TikTok</a>, which provides Login Kit and the User Info API.</li>
+    <li><a href="https://composio.dev/privacy">Composio</a>, which manages the OAuth connection.</li>
+    <li>Cloudflare, which hosts our server-side code, and GitHub Pages, which hosts this website.</li>
+  </ul>
 
-<a href="https://www.tiktok.com/@curiositylabd">@curiositylabd</a>
+  <h2>Your choices and deletion</h2>
+  <ul>
+    <li>Revoke access at any time in the TikTok app: Settings and privacy → Security and permissions → Apps and services permissions, then remove curiositylabd.</li>
+    <li>Ask us to delete any connection linked to your account by messaging <a href="https://www.tiktok.com/@curiositylabd">@curiositylabd</a> on TikTok. We act on requests within 30 days.</li>
+  </ul>
 
-<p><a href="index.html">Home</a></p>
+  <h2>Children</h2>
+  <p>The Creator Console is intended for the curiositylabd team and creators aged 18 or over. It is not directed at children.</p>
 
+  <h2>Changes</h2>
+  <p>We will update this page, and its "Last updated" date, if our practices change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: message <a href="https://www.tiktok.com/@curiositylabd">@curiositylabd</a> on TikTok.</p>
+</main>
+<footer><span>© 2026 curiositylabd</span><a href="./">Home</a><a href="terms.html">Terms of Service</a><a href="console/">Creator Console</a></footer>
 </body>
 </html>
