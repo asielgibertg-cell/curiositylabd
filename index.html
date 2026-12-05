@@ -1,45 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>curiositylabd</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>curiositylabd · Discover the unexpected</title>
+<meta name="description" content="curiositylabd is an educational short-video project about real, little-known inventions, explained in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-body {
-  background: #0b1220;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 60px 20px;
-}
-h1 { color: #38bdf8; font-size: 42px; }
-p { line-height: 1.8; }
-a { color: #38bdf8; }
-footer { margin-top: 60px; }
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--cy)}
+.hero p{color:#cfe0ea;font-size:18px;max-width:52ch;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;border:1px solid var(--cy)}
+.btn.main{background:var(--cy);color:#04121a}.btn.alt{color:var(--cy)}
+.lens{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.lens svg{width:100%;height:100%}
+.band{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:24px}
+.grid div{border-top:3px solid var(--cy);padding-top:14px}
+.grid h3{font-size:19px}.grid p{color:var(--muted);margin:8px 0 0}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--muted);margin:6px 0 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#cfe8f1}
+@media(max-width:820px){.hero,.how{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.lens{max-width:300px}}
 </style>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="./">curiositylab<span>d</span></a>
+  <nav><a href="./" aria-current="page">Home</a><a href="console/">Creator Console</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</header>
 
-<h1>curiositylabd</h1>
-<h2>Discover the unexpected</h2>
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Real inventions you <em>didn't know existed</em>, explained in under a minute.</h1>
+    <p>curiositylabd is an independent educational project for TikTok. Each episode shows one real, little-known invention, how it actually works, and why it matters, with every fact checked against original sources.</p>
+    <div class="cta"><a class="btn main" href="https://www.tiktok.com/@curiositylabd">Watch on TikTok</a><a class="btn alt" href="console/">Open the Creator Console</a></div>
+  </div>
+  <div class="lens" aria-hidden="true">
+    <svg viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#38d9ff" stop-opacity=".35"/><stop offset="1" stop-color="#0b1019" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="200" cy="200" r="190" fill="url(#g)"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#1f2c3d" stroke-width="2"/>
+      <circle cx="200" cy="200" r="110" fill="none" stroke="#38d9ff" stroke-width="3" stroke-dasharray="6 10"/>
+      <circle cx="200" cy="200" r="64" fill="#111a27" stroke="#38d9ff" stroke-width="3"/>
+      <path d="M200 168c-18 0-30 13-30 29 0 11 6 18 12 24 4 4 6 8 6 13h24c0-5 2-9 6-13 6-6 12-13 12-24 0-16-12-29-30-29z" fill="none" stroke="#eef4f8" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M189 244h22M192 254h16" stroke="#eef4f8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="310" cy="110" r="6" fill="#38d9ff"/><circle cx="96" cy="300" r="4" fill="#94a3b8"/><circle cx="330" cy="280" r="3" fill="#94a3b8"/>
+    </svg>
+  </div>
+</section>
 
-<p>Exploring extraordinary inventions, science,
-technology, and unexpected discoveries.</p>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">What we make</h2>
+  <div class="grid">
+    <div><h3>Discovery series</h3><p>Numbered short videos, each about one real invention that changes an everyday activity.</p></div>
+    <div><h3>How it works</h3><p>Clear explanations of the mechanism, drawn with our own graphics, so viewers learn something real.</p></div>
+    <div><h3>Verified facts</h3><p>Every claim is checked against original sources. We do not present AI-generated footage as real products.</p></div>
+  </div>
+</div></section>
 
-<p>Independent educational and digital content project.</p>
+<section class="band" id="tiktok"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">How curiositylabd uses TikTok</h2>
+  <p style="color:var(--muted);max-width:70ch;margin:10px 0 0">The Creator Console lets the curiositylabd team sign in with TikTok so the console knows which creator account it is working with.</p>
+  <div class="how">
+    <div class="card"><h3>Login Kit</h3><p>Creators sign in with their TikTok account through TikTok's official OAuth 2.0 authorization screen. They can revoke access at any time in the TikTok app.</p></div>
+    <div class="card"><h3>Scope: <code>user.info.basic</code></h3><p>Used only to read the account's display name and avatar to confirm which TikTok account is connected. We do not post, read videos or access messages.</p></div>
+  </div>
+</div></section>
 
-<p>
-<a href="https://www.tiktok.com/@curiositylabd">
-Follow us on TikTok
-</a>
-</p>
+<section class="band" id="contact"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">Contact</h2>
+  <p style="color:var(--muted);margin:10px 0 0">Questions, corrections or data requests: send us a message on TikTok at <a href="https://www.tiktok.com/@curiositylabd">@curiositylabd</a>.</p>
+</div></section>
+</main>
 
-<footer>
-<a href="terms.html">Terms of Service</a>
- |
-<a href="privacy.html">Privacy Policy</a>
-<p>© 2026 curiositylabd</p>
-</footer>
-
+<footer><span>© 2026 curiositylabd</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="console/">Creator Console</a></footer>
 </body>
 </html>
